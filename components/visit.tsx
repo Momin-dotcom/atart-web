@@ -8,6 +8,7 @@ export function Visit() {
   const [name, setName] = useState('')
   const [note, setNote] = useState('')
   const [status, setStatus] = useState('')
+  const [hasError, setHasError] = useState(false)
   const [openedHref, setOpenedHref] = useState('')
 
   const message = useMemo(() => {
@@ -22,11 +23,13 @@ export function Visit() {
     event.preventDefault()
 
     if (!note.trim()) {
+      setHasError(true)
       setStatus('Write a short note first, then open it in your messages app.')
       setOpenedHref('')
       return
     }
 
+    setHasError(false)
     setOpenedHref(smsHref)
     setStatus(
       'Opening your messaging app with this note. Nothing is sent until you press send there.',
@@ -145,31 +148,37 @@ export function Visit() {
           </div>
 
           <form className="inquiry-form" onSubmit={onSubmit} noValidate>
-            <div className="form-row">
-              <div className="field">
-                <label htmlFor="visit-name">Your name</label>
-                <input
-                  id="visit-name"
-                  name="name"
-                  type="text"
-                  value={name}
-                  onChange={(event) => setName(event.target.value)}
-                  placeholder="Optional"
-                  autoComplete="name"
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="visit-note">Your note</label>
-                <textarea
-                  id="visit-note"
-                  name="note"
-                  value={note}
-                  onChange={(event) => setNote(event.target.value)}
-                  placeholder="I would like to ask about Crimson Reverie."
-                  rows={3}
-                  aria-describedby="visit-form-note"
-                />
-              </div>
+            <div className="field">
+              <label htmlFor="visit-name">Your name</label>
+              <input
+                id="visit-name"
+                name="name"
+                type="text"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                placeholder="Optional"
+                autoComplete="name"
+              />
+            </div>
+
+            <div className="field">
+              <label htmlFor="visit-note">Your note</label>
+              <textarea
+                id="visit-note"
+                name="note"
+                value={note}
+                onChange={(event) => {
+                  setNote(event.target.value)
+                  if (hasError && event.target.value.trim()) {
+                    setHasError(false)
+                    setStatus('')
+                  }
+                }}
+                placeholder="I would like to ask about Crimson Reverie."
+                rows={3}
+                aria-invalid={hasError ? 'true' : undefined}
+                aria-describedby="visit-form-note"
+              />
             </div>
 
             <div className="form-actions">

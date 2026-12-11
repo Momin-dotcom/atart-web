@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
+import Link from 'next/link'
 import { Arrow } from '@/components/arrow'
 import { Logo } from '@/components/logo'
 import { featuredArtwork, galleryInfo } from '@/lib/gallery-data'
@@ -51,6 +52,7 @@ const entries: LandingEntry[] = [
 
 export function Landing() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const dialogRef = useRef<HTMLDivElement | null>(null)
   const closeRef = useRef<HTMLButtonElement | null>(null)
   const menuId = useId()
 
@@ -67,6 +69,31 @@ export function Landing() {
       if (event.key === 'Escape') {
         event.preventDefault()
         setMenuOpen(false)
+        return
+      }
+
+      if (event.key !== 'Tab') return
+
+      const dialog = dialogRef.current
+      if (!dialog) return
+
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.offsetParent !== null)
+
+      if (focusable.length === 0) return
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
       }
     }
 
@@ -127,19 +154,24 @@ export function Landing() {
           </div>
 
           <figure className="landing__thumb">
-            <a href="#works" className="landing__thumb-link">
+            <Link
+              href={`/works/${featuredArtwork.slug}`}
+              className="landing__thumb-link"
+            >
               <span className="landing__thumb-frame">
-                <img
-                  src={featuredArtwork.thumb}
-                  alt={`${featuredArtwork.title} by ${featuredArtwork.artist}`}
-                  width={480}
-                  height={320}
-                />
+                <span className="landing__thumb-window">
+                  <img
+                    src={featuredArtwork.thumb}
+                    alt={`${featuredArtwork.title} by ${featuredArtwork.artist}`}
+                    width={480}
+                    height={320}
+                  />
+                </span>
               </span>
               <figcaption className="landing__thumb-caption">
-                <span>Home</span> / The most popular galleries
+                <span>On view</span> / {featuredArtwork.title} · {featuredArtwork.artist}
               </figcaption>
-            </a>
+            </Link>
           </figure>
         </div>
 
@@ -183,6 +215,7 @@ export function Landing() {
         <div
           className="landing-menu"
           id={menuId}
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label="Gallery menu"

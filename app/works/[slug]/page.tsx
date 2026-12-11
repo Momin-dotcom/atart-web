@@ -163,21 +163,23 @@ export default async function WorkPage({ params }: WorkPageProps) {
 
             <div className="more-works__grid">
               {related.map((work) => (
-                <a className="more-work" href={`/works/${work.slug}`} key={work.slug}>
+                <Link className="more-work" href={`/works/${work.slug}`} key={work.slug}>
                   <div className="more-work__frame">
-                    <img
-                      src={work.thumb}
-                      alt={`${work.title} by ${work.artist}`}
-                      loading="lazy"
-                      width={720}
-                      height={720}
-                    />
+                    <div className="more-work__window">
+                      <img
+                        src={work.thumb}
+                        alt={`${work.title} by ${work.artist}`}
+                        loading="lazy"
+                        width={720}
+                        height={720}
+                      />
+                    </div>
                   </div>
                   <h3>{work.title}</h3>
                   <p>
                     {work.artist} · {work.year}
                   </p>
-                </a>
+                </Link>
               ))}
             </div>
           </section>

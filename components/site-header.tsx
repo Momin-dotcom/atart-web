@@ -23,7 +23,7 @@ export function SiteHeader() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [tucked, setTucked] = useState(false)
+  const [tucked, setTucked] = useState(pathname === '/')
   const [activeWork, setActiveWork] = useState(0)
   const dialogRef = useRef<HTMLDivElement | null>(null)
   const closeRef = useRef<HTMLButtonElement | null>(null)
@@ -146,7 +146,7 @@ export function SiteHeader() {
           </span>
           Index
           <span className="index-trigger__count" aria-hidden="true">
-            08
+            {String(artworks.length).padStart(2, '0')}
           </span>
         </button>
       </div>
@@ -184,7 +184,7 @@ export function SiteHeader() {
 
               <div className="index-list">
                 {artworks.map((artwork, index) => (
-                  <a
+                  <Link
                     className="index-row"
                     key={artwork.slug}
                     href={`/works/${artwork.slug}`}
@@ -200,7 +200,7 @@ export function SiteHeader() {
                       <p>{artwork.artist}</p>
                     </div>
                     <span className="index-row__year">{artwork.year}</span>
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -226,16 +226,23 @@ export function SiteHeader() {
               {galleryInfo.shortAddress} · Open daily, {galleryInfo.hoursShort}
             </p>
             <nav aria-label="Gallery links">
+              {navLinks.map((link) => (
+                <a
+                  key={link.hash}
+                  href={hrefFor(link.hash)}
+                  onClick={close}
+                  className="index-overlay__section-link"
+                >
+                  {link.label}
+                </a>
+              ))}
               <a href={galleryInfo.phoneHref}>{galleryInfo.phone}</a>
               <a
                 href={galleryInfo.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Instagram
-              </a>
-              <a href={hrefFor('#visit')} onClick={close}>
-                Plan a visit <Arrow />
+                Instagram <Arrow />
               </a>
             </nav>
           </div>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import Link from 'next/link'
 import {
   artworks,
   collectionOptions,
@@ -35,6 +36,13 @@ const mediumCounts = mediumOptions.reduce<Record<string, number>>(
 const artistNames = Array.from(
   new Set(artworks.map((artwork) => artwork.artist)),
 ).sort((a, b) => a.localeCompare(b))
+
+const artworkNumbers = new Map(
+  artworks.map((artwork, index) => [
+    artwork.slug,
+    String(index + 1).padStart(2, '0'),
+  ]),
+)
 
 export function Collection() {
   const [collectionFilter, setCollectionFilter] =
@@ -152,10 +160,13 @@ export function Collection() {
           </p>
         </div>
 
-        <div className="hang-grid">
-          {filteredArtworks.map((artwork, index) => (
+        <div
+          className="hang-grid"
+          data-filtered={hasFilters ? 'true' : undefined}
+        >
+          {filteredArtworks.map((artwork) => (
             <figure className="work" key={artwork.slug}>
-              <a className="work__link" href={`/works/${artwork.slug}`}>
+              <Link className="work__link" href={`/works/${artwork.slug}`}>
                 <div className="work__frame">
                   <div className="work__window">
                     <img
@@ -170,7 +181,7 @@ export function Collection() {
 
                 <div className="work__label">
                   <span className="work__num" aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
+                    {artworkNumbers.get(artwork.slug)}
                   </span>
                   <div>
                     <h3 className="work__title">{artwork.title}</h3>
@@ -183,7 +194,7 @@ export function Collection() {
                     View <Arrow />
                   </span>
                 </div>
-              </a>
+              </Link>
             </figure>
           ))}
 

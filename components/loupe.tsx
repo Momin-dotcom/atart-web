@@ -1,17 +1,42 @@
 'use client'
 
-import { useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
+import {
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
+} from 'react'
 import { featuredArtwork } from '@/lib/gallery-data'
 
 type LensStyle = CSSProperties & {
   '--lx'?: string
   '--ly'?: string
+  '--surface-size'?: string
 }
 
 export function Loupe() {
   const surfaceRef = useRef<HTMLDivElement | null>(null)
   const position = useRef({ x: 0.62, y: 0.42 })
   const dragging = useRef(false)
+
+  useEffect(() => {
+    const surface = surfaceRef.current
+    if (!surface) return
+
+    const syncSize = () => {
+      const width = surface.getBoundingClientRect().width
+      if (width > 0) {
+        surface.style.setProperty('--surface-size', `${width.toFixed(1)}px`)
+      }
+    }
+
+    syncSize()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(syncSize)
+    observer.observe(surface)
+    return () => observer.disconnect()
+  }, [])
 
   const moveLens = (x: number, y: number) => {
     const nextX = Math.min(0.97, Math.max(0.03, x))
@@ -75,7 +100,7 @@ export function Loupe() {
     <section
       className="loupe tone-dark"
       data-sc-act="pin"
-      data-sc-span="3.4"
+      data-sc-span="1.6"
       aria-labelledby="loupe-title"
     >
       <div className="loupe__stage" data-sc-stage>
