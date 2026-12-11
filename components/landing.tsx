@@ -62,9 +62,9 @@ export function Landing() {
             the art<span aria-hidden="true">.</span>
           </h1>
 
-          <a className="landing__enter" href="#works">
+          <Link className="landing__enter" href="/works">
             Enter the gallery <Arrow />
-          </a>
+          </Link>
         </div>
       </div>
 
