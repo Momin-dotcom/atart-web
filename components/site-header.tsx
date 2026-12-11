@@ -9,14 +9,14 @@ import { Arrow } from '@/components/arrow'
 
 type NavLink = {
   label: string
-  hash: string
+  href: string
 }
 
 const navLinks: NavLink[] = [
-  { label: 'Works', hash: '#works' },
-  { label: 'Programme', hash: '#programme' },
-  { label: 'About', hash: '#about' },
-  { label: 'Visit', hash: '#visit' },
+  { label: 'Work', href: '/works' },
+  { label: 'Story', href: '/story' },
+  { label: 'Calendar', href: '/calendar' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 export function SiteHeader() {
@@ -29,8 +29,6 @@ export function SiteHeader() {
   const closeRef = useRef<HTMLButtonElement | null>(null)
   const titleId = useId()
 
-  const onHome = pathname === '/'
-  const hrefFor = (hash: string) => (onHome ? hash : `/${hash}`)
   const preview = artworks[activeWork] ?? featuredArtwork
 
   useEffect(() => {
@@ -116,17 +114,18 @@ export function SiteHeader() {
 
         <nav className="site-nav" aria-label="Primary">
           {navLinks.map((link) => (
-            <a
-              key={link.hash}
-              href={hrefFor(link.hash)}
+            <Link
+              key={link.href}
+              href={link.href}
               aria-current={
-                link.hash === '#works' && pathname.startsWith('/works')
-                  ? 'true'
+                pathname === link.href ||
+                (link.href === '/works' && pathname.startsWith('/works'))
+                  ? 'page'
                   : undefined
               }
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -227,14 +226,14 @@ export function SiteHeader() {
             </p>
             <nav aria-label="Gallery links">
               {navLinks.map((link) => (
-                <a
-                  key={link.hash}
-                  href={hrefFor(link.hash)}
+                <Link
+                  key={link.href}
+                  href={link.href}
                   onClick={close}
                   className="index-overlay__section-link"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
               <a href={galleryInfo.phoneHref}>{galleryInfo.phone}</a>
               <a

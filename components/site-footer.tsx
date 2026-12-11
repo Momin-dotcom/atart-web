@@ -31,16 +31,16 @@ export function SiteFooter({ dark = false }: SiteFooterProps) {
               <h3>Explore</h3>
               <ul>
                 <li>
-                  <Link href="/#works">The current hang</Link>
+                  <Link href="/works">The current hang</Link>
                 </li>
                 <li>
-                  <Link href="/#programme">Programme</Link>
+                  <Link href="/calendar">Calendar</Link>
                 </li>
                 <li>
-                  <Link href="/#about">About the gallery</Link>
+                  <Link href="/story">About the gallery</Link>
                 </li>
                 <li>
-                  <Link href="/#visit">Plan a visit</Link>
+                  <Link href="/contact">Plan a visit</Link>
                 </li>
               </ul>
             </div>

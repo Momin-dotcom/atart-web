@@ -79,7 +79,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
 
       <main id="main" className="work-page">
         <div className="work-page__inner">
-          <Link className="work-page__back" href="/#works">
+          <Link className="work-page__back" href="/works">
             <ArrowLeft /> All works
           </Link>
 
@@ -158,7 +158,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
           <section className="more-works" aria-labelledby="more-works-title">
             <div className="more-works__head">
               <h2 id="more-works-title">More from the hang</h2>
-              <Link href="/#works">See all eight</Link>
+              <Link href="/works">See all eight</Link>
             </div>
 
             <div className="more-works__grid">

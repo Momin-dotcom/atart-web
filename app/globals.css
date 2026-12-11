@@ -468,11 +468,14 @@ ol {
   transition: transform 220ms var(--ease);
 }
 
-.site-nav a:hover {
+.site-nav a:hover,
+.site-nav a[aria-current='page'],
+.site-nav a[aria-current='true'] {
   color: var(--ink);
 }
 
 .site-nav a:hover::after,
+.site-nav a[aria-current='page']::after,
 .site-nav a[aria-current='true']::after {
   transform: scaleX(1);
 }
@@ -743,6 +746,30 @@ ol {
 .section {
   position: relative;
   padding-block: var(--section);
+}
+
+.subpage {
+  padding-top: var(--header);
+  background: var(--paper);
+}
+
+.subpage--paper-2 {
+  background: var(--paper-2);
+}
+
+.subpage--dark {
+  background: var(--charcoal);
+}
+
+.subpage > .section:first-child,
+.subpage > .visit > .visit__inner {
+  padding-top: clamp(2.5rem, 5vw, 5rem);
+}
+
+.subpage > .collection,
+.subpage > .programme,
+.subpage > .about {
+  border-top: 0;
 }
 
 .section__inner {

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Arrow } from '@/components/arrow'
 import { Logo } from '@/components/logo'
 
@@ -12,28 +13,28 @@ type LandingEntry = {
 const entries: LandingEntry[] = [
   {
     label: 'Work',
-    href: '#works',
+    href: '/works',
     note: 'The current hang',
     tone: 'charcoal',
     image: '/artwork/works/word-and-colour.jpg',
   },
   {
     label: 'Story',
-    href: '#about',
+    href: '/story',
     note: 'About the gallery',
     tone: 'rust',
     image: '/artwork/works/the-weaver.jpg',
   },
   {
     label: 'Calendar',
-    href: '#programme',
+    href: '/calendar',
     note: 'Talks, openings, dates',
     tone: 'paper',
     image: '/artwork/works/clock-tower-at-dusk.jpg',
   },
   {
     label: 'Contact',
-    href: '#visit',
+    href: '/contact',
     note: 'Plan a visit',
     tone: 'clay',
     image: '/artwork/gallery-interior.jpg',
@@ -69,7 +70,7 @@ export function Landing() {
 
       <nav className="landing__rail" aria-label="Gallery sections">
         {entries.map((entry, i) => (
-          <a
+          <Link
             key={entry.href}
             className={`landing-bar landing-bar--${entry.tone}`}
             href={entry.href}
@@ -94,7 +95,7 @@ export function Landing() {
             <span className="landing-bar__go" aria-hidden="true">
               View <Arrow />
             </span>
-          </a>
+          </Link>
         ))}
       </nav>
     </section>
