@@ -3,7 +3,6 @@ import { Logo } from '@/components/logo'
 
 type LandingEntry = {
   label: string
-  index: string
   href: string
   note: string
   tone: 'charcoal' | 'rust' | 'paper' | 'clay'
@@ -13,7 +12,6 @@ type LandingEntry = {
 const entries: LandingEntry[] = [
   {
     label: 'Work',
-    index: '01',
     href: '#works',
     note: 'The current hang',
     tone: 'charcoal',
@@ -21,7 +19,6 @@ const entries: LandingEntry[] = [
   },
   {
     label: 'Story',
-    index: '02',
     href: '#about',
     note: 'About the gallery',
     tone: 'rust',
@@ -29,7 +26,6 @@ const entries: LandingEntry[] = [
   },
   {
     label: 'Calendar',
-    index: '03',
     href: '#programme',
     note: 'Talks, openings, dates',
     tone: 'paper',
@@ -37,7 +33,6 @@ const entries: LandingEntry[] = [
   },
   {
     label: 'Contact',
-    index: '04',
     href: '#visit',
     note: 'Plan a visit',
     tone: 'clay',
@@ -89,10 +84,6 @@ export function Landing() {
             />
             <span className="landing-bar__wash" aria-hidden="true" />
             <span className="landing-bar__scrim" aria-hidden="true" />
-
-            <span className="landing-bar__index" aria-hidden="true">
-              {entry.index}
-            </span>
 
             <span className="landing-bar__label">{entry.label}</span>
 
