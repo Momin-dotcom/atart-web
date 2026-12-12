@@ -50,6 +50,7 @@ export function Visit() {
       id="visit"
       aria-labelledby="visit-title"
     >
+      <span id="contact" className="sr-only" aria-hidden="true" />
       <div className="visit__inner">
         <p className="label label--rust">Plan a visit</p>
         <h2 id="visit-title">

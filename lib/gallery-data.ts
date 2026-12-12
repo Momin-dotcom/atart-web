@@ -1,3 +1,5 @@
+export type SelectedCategory = 'Calligraphy' | 'Contemporary' | 'Photography'
+
 export type Artwork = {
   slug: string
   title: string
@@ -5,10 +7,13 @@ export type Artwork = {
   medium: string
   mediumGroup: 'Painting' | 'Mixed Media' | 'Works on Paper'
   collection: 'City Stories' | 'Heritage Lines' | 'New Voices'
+  category: SelectedCategory
   year: string
   image: string
   thumb: string
   size: string
+  onView: boolean
+  artistNote: string
 }
 
 export const artworks: Artwork[] = [
@@ -19,10 +24,14 @@ export const artworks: Artwork[] = [
     medium: 'Oil on canvas',
     mediumGroup: 'Painting',
     collection: 'New Voices',
+    category: 'Contemporary',
     year: '2023',
     image: '/artwork/works/crimson-reverie.jpg',
     thumb: '/artwork/works/crimson-reverie-thumb.jpg',
     size: '90 × 120 cm',
+    onView: true,
+    artistNote:
+      'Built in thin glazes of madder and burnt umber over raw linen, holding the warmth of late afternoon light in a quiet room.',
   },
   {
     slug: 'golden-threads',
@@ -31,10 +40,14 @@ export const artworks: Artwork[] = [
     medium: 'Gouache & gold leaf',
     mediumGroup: 'Works on Paper',
     collection: 'Heritage Lines',
+    category: 'Calligraphy',
     year: '2022',
     image: '/artwork/works/golden-threads.jpg',
     thumb: '/artwork/works/golden-threads-thumb.jpg',
     size: '60 × 80 cm',
+    onView: true,
+    artistNote:
+      'Fine hand-burnished gold leaf intersects rhythmic calligraphic strokes on tea-washed wasli paper.',
   },
   {
     slug: 'the-weaver',
@@ -43,10 +56,14 @@ export const artworks: Artwork[] = [
     medium: 'Oil on canvas',
     mediumGroup: 'Painting',
     collection: 'New Voices',
+    category: 'Contemporary',
     year: '2024',
     image: '/artwork/works/the-weaver.jpg',
     thumb: '/artwork/works/the-weaver-thumb.jpg',
     size: '75 × 100 cm',
+    onView: false,
+    artistNote:
+      'A study of Faisalabad’s loom districts, translating warp and weft tension into layered architectural brushwork.',
   },
   {
     slug: 'word-and-colour',
@@ -55,22 +72,30 @@ export const artworks: Artwork[] = [
     medium: 'Acrylic & ink',
     mediumGroup: 'Mixed Media',
     collection: 'City Stories',
+    category: 'Calligraphy',
     year: '2023',
     image: '/artwork/works/word-and-colour.jpg',
     thumb: '/artwork/works/word-and-colour-thumb.jpg',
     size: '100 × 100 cm',
+    onView: true,
+    artistNote:
+      'Urdu letterforms dissolve into raw pigment washes, treating script as both structure and atmosphere.',
   },
   {
     slug: 'clock-tower-at-dusk',
     title: 'Clock Tower at Dusk',
     artist: 'Zeeshan Haider',
-    medium: 'Oil on board',
+    medium: 'Archival pigment print',
     mediumGroup: 'Painting',
     collection: 'City Stories',
+    category: 'Photography',
     year: '2021',
     image: '/artwork/works/clock-tower-at-dusk.jpg',
     thumb: '/artwork/works/clock-tower-at-dusk-thumb.jpg',
     size: '50 × 70 cm',
+    onView: true,
+    artistNote:
+      'Captured at the edge of evening from the eight bazaars, as sandstone and neon settle into twilight.',
   },
   {
     slug: 'still-life-in-red',
@@ -79,10 +104,14 @@ export const artworks: Artwork[] = [
     medium: 'Oil on canvas',
     mediumGroup: 'Painting',
     collection: 'Heritage Lines',
+    category: 'Contemporary',
     year: '2022',
     image: '/artwork/works/still-life-in-red.jpg',
     thumb: '/artwork/works/still-life-in-red-thumb.jpg',
     size: '65 × 85 cm',
+    onView: true,
+    artistNote:
+      'Everyday terracotta vessels and folded cloth arranged against an ochre wall, painted from direct observation.',
   },
   {
     slug: 'fractured-light',
@@ -91,22 +120,30 @@ export const artworks: Artwork[] = [
     medium: 'Acrylic on canvas',
     mediumGroup: 'Mixed Media',
     collection: 'New Voices',
+    category: 'Contemporary',
     year: '2024',
     image: '/artwork/works/fractured-light.jpg',
     thumb: '/artwork/works/fractured-light-thumb.jpg',
     size: '110 × 140 cm',
+    onView: false,
+    artistNote:
+      'Crisp geometric planes record how midday sun breaks across concrete courtyards and verandas.',
   },
   {
     slug: 'punjab-fields',
     title: 'Punjab Fields',
     artist: 'Hina Shah',
-    medium: 'Oil on canvas',
+    medium: 'Silver gelatin print',
     mediumGroup: 'Painting',
     collection: 'City Stories',
+    category: 'Photography',
     year: '2023',
     image: '/artwork/works/punjab-fields.jpg',
     thumb: '/artwork/works/punjab-fields-thumb.jpg',
     size: '80 × 120 cm',
+    onView: false,
+    artistNote:
+      'Early-morning mist rising over canal-irrigated farmland just beyond the city’s outer ring.',
   },
 ]
 
@@ -131,6 +168,15 @@ export function getRelatedArtworks(slug: string, limit = 3) {
   return [...sameCollection, ...rest].slice(0, limit)
 }
 
+export const selectedCategoryOptions = [
+  'All',
+  'Calligraphy',
+  'Contemporary',
+  'Photography',
+] as const
+
+export type SelectedCategoryFilter = (typeof selectedCategoryOptions)[number]
+
 export const collectionOptions = [
   'All',
   'City Stories',
@@ -151,7 +197,8 @@ export type MediumFilter = (typeof mediumOptions)[number]
 export const exhibitions = [
   {
     title: 'Threads of Heritage',
-    date: 'Opening 18 July 2026',
+    date: '18 Jul – 30 Aug 2026',
+    curator: 'Curated by Imran Qureshi',
     description:
       'A group exhibition celebrating traditional miniature techniques reimagined by a new generation of Faisalabad artists.',
     status: 'Upcoming',
@@ -159,6 +206,7 @@ export const exhibitions = [
   {
     title: 'Colour of the City',
     date: '2 – 30 June 2026',
+    curator: 'Curated by Aliyah Khan',
     description:
       'Urban landscapes and street life capturing the energy of Faisalabad, its markets, and its clock tower.',
     status: 'On View',
@@ -166,6 +214,7 @@ export const exhibitions = [
   {
     title: 'Artist Talk: The Living Line',
     date: '24 May 2026 · 5 PM',
+    curator: 'Farhan Ali & Studio Guests',
     description:
       'An evening conversation with contemporary calligraphers on the meeting point of script and abstraction.',
     status: 'Past',
