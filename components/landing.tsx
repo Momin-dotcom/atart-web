@@ -13,28 +13,28 @@ type LandingEntry = {
 const entries: LandingEntry[] = [
   {
     label: 'Work',
-    href: '/works',
+    href: '#works',
     note: 'The current hang',
     tone: 'charcoal',
     image: '/artwork/works/word-and-colour.jpg',
   },
   {
     label: 'Story',
-    href: '/story',
+    href: '#story',
     note: 'About the gallery',
     tone: 'rust',
     image: '/artwork/works/the-weaver.jpg',
   },
   {
     label: 'Calendar',
-    href: '/calendar',
+    href: '#calendar',
     note: 'Talks, openings, dates',
     tone: 'paper',
     image: '/artwork/works/clock-tower-at-dusk.jpg',
   },
   {
     label: 'Contact',
-    href: '/contact',
+    href: '#contact',
     note: 'Plan a visit',
     tone: 'clay',
     image: '/artwork/gallery-interior.jpg',
@@ -62,9 +62,9 @@ export function Landing() {
             the art<span aria-hidden="true">.</span>
           </h1>
 
-          <Link className="landing__enter" href="/works">
+          <a className="landing__enter" href="#works">
             Enter the gallery <Arrow />
-          </Link>
+          </a>
         </div>
       </div>
 

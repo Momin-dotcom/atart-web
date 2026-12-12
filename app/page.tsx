@@ -1,8 +1,11 @@
 import { ScrollEngine } from '@/components/scroll-engine'
 import { SiteHeader } from '@/components/site-header'
 import { Landing } from '@/components/landing'
-import { Visit } from '@/components/visit'
-import { SiteFooter } from '@/components/site-footer'
+import { SelectedWorks } from '@/src/components/selected-works'
+import { StorySection } from '@/src/components/story-section'
+import { CalendarSection } from '@/src/components/calendar-section'
+import { ContactSection } from '@/src/components/contact-section'
+import { MinimalFooter } from '@/src/components/minimal-footer'
 
 export default function Home() {
   return (
@@ -11,9 +14,12 @@ export default function Home() {
       <SiteHeader />
       <main id="main">
         <Landing />
-        <Visit />
+        <SelectedWorks />
+        <StorySection />
+        <CalendarSection />
+        <ContactSection />
       </main>
-      <SiteFooter dark />
+      <MinimalFooter />
     </>
   )
 }
