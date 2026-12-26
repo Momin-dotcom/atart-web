@@ -1,15 +1,13 @@
 import type { Metadata } from 'next'
 import { ScrollEngine } from '@/components/scroll-engine'
 import { SiteHeader } from '@/components/site-header'
-import { Collection } from '@/components/collection'
-import { WallNote } from '@/components/wall-note'
-import { Loupe } from '@/components/loupe'
-import { SiteFooter } from '@/components/site-footer'
+import { SelectedWorks } from '@/src/components/selected-works'
+import { MinimalFooter } from '@/src/components/minimal-footer'
 
 export const metadata: Metadata = {
   title: 'Works',
   description:
-    'Eight works on the current hang at AT Art Gallery in Faisalabad, with collection and medium filters and a close-looking loupe room.',
+    'Selected works at AT Art Gallery in Faisalabad across Calligraphy, Contemporary, and Photography.',
 }
 
 export default function WorksPage() {
@@ -18,11 +16,9 @@ export default function WorksPage() {
       <ScrollEngine />
       <SiteHeader />
       <main id="main" className="subpage">
-        <Collection />
-        <WallNote />
-        <Loupe />
+        <SelectedWorks />
       </main>
-      <SiteFooter dark />
+      <MinimalFooter />
     </>
   )
 }

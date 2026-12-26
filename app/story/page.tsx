@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import { ScrollEngine } from '@/components/scroll-engine'
 import { SiteHeader } from '@/components/site-header'
-import { About } from '@/components/about'
-import { SiteFooter } from '@/components/site-footer'
+import { StorySection } from '@/src/components/story-section'
+import { MinimalFooter } from '@/src/components/minimal-footer'
 
 export const metadata: Metadata = {
   title: 'Story',
   description:
-    'An independent contemporary art gallery on the ground floor of 19-Z Commercial Market in Madina Town, Faisalabad.',
+    'Curatorial statement and Faisalabad roots of AT Art Gallery in Madina Town.',
 }
 
 export default function StoryPage() {
@@ -16,9 +16,9 @@ export default function StoryPage() {
       <ScrollEngine />
       <SiteHeader />
       <main id="main" className="subpage subpage--paper-2">
-        <About />
+        <StorySection />
       </main>
-      <SiteFooter />
+      <MinimalFooter />
     </>
   )
 }

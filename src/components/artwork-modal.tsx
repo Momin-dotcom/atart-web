@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef } from 'react'
+import Link from 'next/link'
 import type { Artwork } from '@/lib/gallery-data'
 import { Arrow } from '@/components/arrow'
 
@@ -65,17 +66,6 @@ export function ArtworkModal({ artwork, onClose }: ArtworkModalProps) {
   }, [artwork, onClose])
 
   if (!artwork) return null
-
-  const handleInquireClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault()
-    onClose()
-
-    window.setTimeout(() => {
-      const target =
-        document.getElementById('contact') ?? document.getElementById('visit')
-      target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }, 40)
-  }
 
   return (
     <div
@@ -151,13 +141,13 @@ export function ArtworkModal({ artwork, onClose }: ArtworkModalProps) {
 
             <p className="artwork-modal__note">{artwork.artistNote}</p>
 
-            <a
-              href="#contact"
+            <Link
+              href={`/contact?piece=${encodeURIComponent(artwork.title)}`}
               className="artwork-modal__inquire"
-              onClick={handleInquireClick}
+              onClick={onClose}
             >
               Inquire About This Piece <Arrow />
-            </a>
+            </Link>
           </div>
         </div>
       </div>

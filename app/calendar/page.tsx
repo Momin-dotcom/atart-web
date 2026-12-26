@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { ScrollEngine } from '@/components/scroll-engine'
 import { SiteHeader } from '@/components/site-header'
-import { Programme } from '@/components/programme'
-import { SiteFooter } from '@/components/site-footer'
+import { CalendarSection } from '@/src/components/calendar-section'
+import { MinimalFooter } from '@/src/components/minimal-footer'
 
 export const metadata: Metadata = {
   title: 'Calendar',
@@ -16,9 +16,9 @@ export default function CalendarPage() {
       <ScrollEngine />
       <SiteHeader />
       <main id="main" className="subpage">
-        <Programme />
+        <CalendarSection />
       </main>
-      <SiteFooter />
+      <MinimalFooter />
     </>
   )
 }
