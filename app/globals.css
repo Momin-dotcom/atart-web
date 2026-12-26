@@ -7,7 +7,7 @@
    ========================================================================== */
 
 :root {
-  --paper: #f4efe6;
+  --paper: #ffffff;
   --paper-2: #eae3d5;
   --paper-3: #ffffff;
   --paper-4: #dcd4c6;
@@ -58,7 +58,7 @@
 }
 
 @theme inline {
-  --color-paper: #f4efe6;
+  --color-paper: #ffffff;
   --color-paper-secondary: #eae3d5;
   --color-surface: #ffffff;
   --color-ink: #181715;

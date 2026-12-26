@@ -4,7 +4,7 @@
 Warm Swiss-Editorial Gallery. Combines crisp, architectural geometric typography and 1px hairline grids with warm raw-canvas tones that frame contemporary Pakistani art, Urdu calligraphy, and Faisalabad heritage.
 
 ## 2. Color Tokens (Strict)
-- Background Primary: `#F4EFE6` (Warm gallery paper)
+- Background Primary: `#FFFFFF` (White gallery paper)
 - Background Secondary: `#EAE3D5` (Subtle surface shift for footer/sections)
 - Surface / Artwork Mat: `#FFFFFF` (Pure white framing)
 - Text Primary: `#181715` (Charcoal ink)
