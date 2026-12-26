@@ -785,7 +785,11 @@ ol {
 
 .subpage > .collection,
 .subpage > .programme,
-.subpage > .about {
+.subpage > .about,
+.subpage > .selected-works,
+.subpage > .story-section,
+.subpage > .calendar-section,
+.subpage > .contact-section {
   border-top: 0;
 }
 

@@ -1,13 +1,18 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { galleryInfo } from '@/lib/gallery-data'
 import { Arrow } from '@/components/arrow'
 
 export function ContactSection() {
+  const searchParams = useSearchParams()
+  const piece = searchParams.get('piece')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState(
+    piece ? `I would like to inquire about "${piece}".` : '',
+  )
   const [error, setError] = useState('')
   const [submitted, setSubmitted] = useState(false)
 

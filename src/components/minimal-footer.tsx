@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { galleryInfo } from '@/lib/gallery-data'
 
 export function MinimalFooter() {
@@ -14,10 +15,10 @@ export function MinimalFooter() {
         </div>
 
         <nav className="minimal-footer__nav" aria-label="Footer navigation">
-          <a href="#works">Works</a>
-          <a href="#story">Story</a>
-          <a href="#calendar">Calendar</a>
-          <a href="#contact">Contact</a>
+          <Link href="/works">Works</Link>
+          <Link href="/story">Story</Link>
+          <Link href="/calendar">Calendar</Link>
+          <Link href="/contact">Contact</Link>
         </nav>
 
         <p className="minimal-footer__copy">
