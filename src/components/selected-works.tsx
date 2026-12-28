@@ -2,23 +2,35 @@
 
 import { useMemo, useState } from 'react'
 import {
-  artworks,
+  artworks as defaultArtworks,
   selectedCategoryOptions,
   type Artwork,
   type SelectedCategoryFilter,
 } from '@/lib/gallery-data'
 import { ArtworkCard } from '@/src/components/artwork-card'
 import { ArtworkModal } from '@/src/components/artwork-modal'
+import { useAcquisition } from '@/src/components/acquisition-provider'
 
-export function SelectedWorks() {
+type SelectedWorksProps = {
+  items?: Artwork[]
+}
+
+export function SelectedWorks({ items = defaultArtworks }: SelectedWorksProps) {
+  const { items: trayItems, openTray } = useAcquisition()
   const [activeCategory, setActiveCategory] =
     useState<SelectedCategoryFilter>('All')
+  const [availableOnly, setAvailableOnly] = useState(false)
   const [selectedArtwork, setSelectedArtwork] = useState<Artwork | null>(null)
 
   const filteredWorks = useMemo(() => {
-    if (activeCategory === 'All') return artworks
-    return artworks.filter((artwork) => artwork.category === activeCategory)
-  }, [activeCategory])
+    return items.filter((artwork) => {
+      const matchesCategory =
+        activeCategory === 'All' || artwork.category === activeCategory
+      const matchesAvailability =
+        !availableOnly || artwork.availability === 'Available'
+      return matchesCategory && matchesAvailability
+    })
+  }, [items, activeCategory, availableOnly])
 
   return (
     <section
@@ -32,22 +44,44 @@ export function SelectedWorks() {
             SELECTED WORKS — FAISALABAD
           </h2>
 
-          <div
-            className="selected-works__filters"
-            role="group"
-            aria-label="Filter works by category"
-          >
-            {selectedCategoryOptions.map((category) => (
+          <div className="selected-works__controls">
+            <div
+              className="selected-works__filters"
+              role="group"
+              aria-label="Filter works by category"
+            >
+              {selectedCategoryOptions.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  className="selected-works__filter"
+                  aria-pressed={activeCategory === category}
+                  onClick={() => setActiveCategory(category)}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+
+            <div className="selected-works__actions">
               <button
-                key={category}
                 type="button"
-                className="selected-works__filter"
-                aria-pressed={activeCategory === category}
-                onClick={() => setActiveCategory(category)}
+                className="selected-works__toggle"
+                aria-pressed={availableOnly}
+                onClick={() => setAvailableOnly((prev) => !prev)}
               >
-                {category}
+                <span className="selected-works__toggle-dot" aria-hidden="true" />
+                Available only
               </button>
-            ))}
+
+              <button
+                type="button"
+                className="selected-works__tray-btn"
+                onClick={openTray}
+              >
+                Tray ({String(trayItems.length).padStart(2, '0')})
+              </button>
+            </div>
           </div>
         </header>
 

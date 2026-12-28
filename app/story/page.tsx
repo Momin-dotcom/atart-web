@@ -1,22 +1,25 @@
 import type { Metadata } from 'next'
+import { getFounderStory } from '@/lib/catalog'
 import { ScrollEngine } from '@/components/scroll-engine'
 import { SiteHeader } from '@/components/site-header'
-import { StorySection } from '@/src/components/story-section'
+import { FounderStory } from '@/src/components/founder-story'
 import { MinimalFooter } from '@/src/components/minimal-footer'
 
 export const metadata: Metadata = {
-  title: 'Story',
+  title: 'Founder’s Story',
   description:
-    'Curatorial statement and Faisalabad roots of AT Art Gallery in Madina Town.',
+    'The personal story, struggles, and Faisalabad roots behind AT Art Gallery.',
 }
 
-export default function StoryPage() {
+export default async function StoryPage() {
+  const story = await getFounderStory()
+
   return (
     <>
       <ScrollEngine />
       <SiteHeader />
-      <main id="main" className="subpage subpage--paper-2">
-        <StorySection />
+      <main id="main" className="subpage">
+        <FounderStory data={story} />
       </main>
       <MinimalFooter />
     </>

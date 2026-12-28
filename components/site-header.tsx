@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { artworks, featuredArtwork, galleryInfo } from '@/lib/gallery-data'
 import { Logo } from '@/components/logo'
 import { Arrow } from '@/components/arrow'
+import { useAcquisition } from '@/src/components/acquisition-provider'
 
 type NavLink = {
   label: string
@@ -14,6 +15,7 @@ type NavLink = {
 
 const navLinks: NavLink[] = [
   { label: 'Work', href: '/works' },
+  { label: 'Spaces', href: '/spaces' },
   { label: 'Story', href: '/story' },
   { label: 'Calendar', href: '/calendar' },
   { label: 'Contact', href: '/contact' },
@@ -21,6 +23,7 @@ const navLinks: NavLink[] = [
 
 export function SiteHeader() {
   const pathname = usePathname()
+  const { items: trayItems, openTray } = useAcquisition()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [tucked, setTucked] = useState(pathname === '/')
@@ -129,25 +132,41 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <button
-          type="button"
-          className="index-trigger"
-          aria-haspopup="dialog"
-          aria-expanded={open}
-          aria-controls="index-sheet"
-          onClick={() => setOpen(true)}
-        >
-          <span className="index-glyph" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-          Index
-          <span className="index-trigger__count" aria-hidden="true">
-            {String(artworks.length).padStart(2, '0')}
-          </span>
-        </button>
+        <div className="site-header__actions">
+          {trayItems.length > 0 && (
+            <button
+              type="button"
+              className="tray-header-btn"
+              onClick={openTray}
+              aria-label={`Open acquisition tray, ${trayItems.length} items`}
+            >
+              Tray
+              <span className="tray-header-btn__count">
+                {String(trayItems.length).padStart(2, '0')}
+              </span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            className="index-trigger"
+            aria-haspopup="dialog"
+            aria-expanded={open}
+            aria-controls="index-sheet"
+            onClick={() => setOpen(true)}
+          >
+            <span className="index-glyph" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+            Index
+            <span className="index-trigger__count" aria-hidden="true">
+              {String(artworks.length).padStart(2, '0')}
+            </span>
+          </button>
+        </div>
       </div>
       </header>
 

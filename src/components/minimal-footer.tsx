@@ -16,6 +16,7 @@ export function MinimalFooter() {
 
         <nav className="minimal-footer__nav" aria-label="Footer navigation">
           <Link href="/works">Works</Link>
+          <Link href="/spaces">Spaces</Link>
           <Link href="/story">Story</Link>
           <Link href="/calendar">Calendar</Link>
           <Link href="/contact">Contact</Link>
