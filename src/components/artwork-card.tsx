@@ -1,4 +1,4 @@
-import type { Artwork } from '@/lib/gallery-data'
+import { formatPkr, type Artwork } from '@/lib/gallery-data'
 
 type ArtworkCardProps = {
   artwork: Artwork
@@ -36,6 +36,14 @@ export function ArtworkCard({ artwork, onSelect }: ArtworkCardProps) {
           </div>
           <p className="artwork-card__details">
             {artwork.artist} · {artwork.medium} · {artwork.size}
+          </p>
+          <p
+            className="artwork-card__price"
+            data-status={artwork.availability}
+          >
+            {artwork.availability === 'Available'
+              ? formatPkr(artwork.pricePkr)
+              : artwork.availability}
           </p>
         </figcaption>
       </button>

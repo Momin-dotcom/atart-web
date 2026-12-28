@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
+import { AcquisitionProvider } from '@/src/components/acquisition-provider'
+import { AcquisitionTray } from '@/src/components/acquisition-tray'
 import './globals.css'
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -72,7 +74,10 @@ export default function RootLayout({
             .loupe__stage { position: relative !important; height: auto !important; }
           `}</style>
         </noscript>
-        {children}
+        <AcquisitionProvider>
+          {children}
+          <AcquisitionTray />
+        </AcquisitionProvider>
       </body>
     </html>
   )

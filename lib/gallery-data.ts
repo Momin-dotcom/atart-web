@@ -1,5 +1,45 @@
 export type SelectedCategory = 'Calligraphy' | 'Contemporary' | 'Photography'
 
+export type ArtworkAvailability = 'Available' | 'Reserved' | 'Sold'
+
+export type FramingOption = {
+  id: 'unframed' | 'oak' | 'charcoal'
+  label: string
+  addPkr: number
+}
+
+export type DeliveryOption = {
+  id: 'pickup' | 'crated'
+  label: string
+  note: string
+  addPkr: number
+}
+
+export const framingOptions: FramingOption[] = [
+  { id: 'unframed', label: 'Unframed (stretched / archival)', addPkr: 0 },
+  { id: 'oak', label: 'Natural Oak Gallery Frame', addPkr: 14000 },
+  { id: 'charcoal', label: 'Matte Charcoal Museum Frame', addPkr: 16500 },
+]
+
+export const deliveryOptions: DeliveryOption[] = [
+  {
+    id: 'pickup',
+    label: 'Gallery Pickup — Madina Town',
+    note: 'Ready within 48 hours',
+    addPkr: 0,
+  },
+  {
+    id: 'crated',
+    label: 'Crated Delivery — Pakistan-wide',
+    note: 'Insured wooden crate, 4–7 days',
+    addPkr: 6500,
+  },
+]
+
+export function formatPkr(amount: number): string {
+  return `PKR ${amount.toLocaleString('en-PK')}`
+}
+
 export type Artwork = {
   slug: string
   title: string
@@ -12,6 +52,8 @@ export type Artwork = {
   image: string
   thumb: string
   size: string
+  pricePkr: number
+  availability: ArtworkAvailability
   onView: boolean
   artistNote: string
 }
@@ -29,6 +71,8 @@ export const artworks: Artwork[] = [
     image: '/artwork/works/crimson-reverie.jpg',
     thumb: '/artwork/works/crimson-reverie-thumb.jpg',
     size: '90 × 120 cm',
+    pricePkr: 145000,
+    availability: 'Available',
     onView: true,
     artistNote:
       'Built in thin glazes of madder and burnt umber over raw linen, holding the warmth of late afternoon light in a quiet room.',
@@ -45,6 +89,8 @@ export const artworks: Artwork[] = [
     image: '/artwork/works/golden-threads.jpg',
     thumb: '/artwork/works/golden-threads-thumb.jpg',
     size: '60 × 80 cm',
+    pricePkr: 185000,
+    availability: 'Available',
     onView: true,
     artistNote:
       'Fine hand-burnished gold leaf intersects rhythmic calligraphic strokes on tea-washed wasli paper.',
@@ -61,6 +107,8 @@ export const artworks: Artwork[] = [
     image: '/artwork/works/the-weaver.jpg',
     thumb: '/artwork/works/the-weaver-thumb.jpg',
     size: '75 × 100 cm',
+    pricePkr: 110000,
+    availability: 'Available',
     onView: false,
     artistNote:
       'A study of Faisalabad’s loom districts, translating warp and weft tension into layered architectural brushwork.',
@@ -77,6 +125,8 @@ export const artworks: Artwork[] = [
     image: '/artwork/works/word-and-colour.jpg',
     thumb: '/artwork/works/word-and-colour-thumb.jpg',
     size: '100 × 100 cm',
+    pricePkr: 130000,
+    availability: 'Reserved',
     onView: true,
     artistNote:
       'Urdu letterforms dissolve into raw pigment washes, treating script as both structure and atmosphere.',
@@ -93,6 +143,8 @@ export const artworks: Artwork[] = [
     image: '/artwork/works/clock-tower-at-dusk.jpg',
     thumb: '/artwork/works/clock-tower-at-dusk-thumb.jpg',
     size: '50 × 70 cm',
+    pricePkr: 55000,
+    availability: 'Available',
     onView: true,
     artistNote:
       'Captured at the edge of evening from the eight bazaars, as sandstone and neon settle into twilight.',
@@ -109,6 +161,8 @@ export const artworks: Artwork[] = [
     image: '/artwork/works/still-life-in-red.jpg',
     thumb: '/artwork/works/still-life-in-red-thumb.jpg',
     size: '65 × 85 cm',
+    pricePkr: 95000,
+    availability: 'Sold',
     onView: true,
     artistNote:
       'Everyday terracotta vessels and folded cloth arranged against an ochre wall, painted from direct observation.',
@@ -125,6 +179,8 @@ export const artworks: Artwork[] = [
     image: '/artwork/works/fractured-light.jpg',
     thumb: '/artwork/works/fractured-light-thumb.jpg',
     size: '110 × 140 cm',
+    pricePkr: 165000,
+    availability: 'Available',
     onView: false,
     artistNote:
       'Crisp geometric planes record how midday sun breaks across concrete courtyards and verandas.',
@@ -141,6 +197,8 @@ export const artworks: Artwork[] = [
     image: '/artwork/works/punjab-fields.jpg',
     thumb: '/artwork/works/punjab-fields-thumb.jpg',
     size: '80 × 120 cm',
+    pricePkr: 72000,
+    availability: 'Available',
     onView: false,
     artistNote:
       'Early-morning mist rising over canal-irrigated farmland just beyond the city’s outer ring.',
