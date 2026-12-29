@@ -647,9 +647,9 @@ ol {
 }
 
 .index-preview__frame {
-  padding: clamp(0.6rem, 1vw, 1rem);
-  background: var(--paper-3);
-  border: 1px solid var(--line);
+  padding: 0;
+  background: transparent;
+  border: 0;
   border-radius: 0;
 }
 
@@ -738,13 +738,7 @@ ol {
 }
 
 .art-frame__window::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  box-shadow:
-    0 0 0 1px rgba(29, 26, 22, 0.25) inset,
-    0 0 36px rgba(29, 26, 22, 0.18) inset;
-  pointer-events: none;
+  content: none;
 }
 
 .art-frame__img {
@@ -2154,12 +2148,9 @@ ol {
 }
 
 .work-hero__frame {
-  padding: clamp(0.6rem, 1vw, 0.95rem);
-  background: var(--paper-3);
-  border: 1px solid var(--line);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.8) inset,
-    0 30px 70px -30px rgba(29, 26, 22, 0.42);
+  padding: 0;
+  background: transparent;
+  border: 0;
 }
 
 .work-hero__frame .art-frame__window {
@@ -2296,14 +2287,13 @@ ol {
 }
 
 .more-work__frame {
-  padding: 0.5rem;
-  background: var(--paper-3);
-  border: 1px solid var(--line);
-  transition: border-color 240ms var(--ease);
+  padding: 0;
+  background: transparent;
+  border: 0;
 }
 
 .more-work:hover .more-work__frame {
-  border-color: var(--line-strong);
+  border-color: transparent;
 }
 
 .more-work__window {
@@ -2831,10 +2821,10 @@ ol {
   margin-top: 1.5rem;
   padding-bottom: 0.35rem;
   border-bottom: 1px solid var(--line-strong);
-  font-size: 0.6875rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: var(--ink);
   transition:
     color 180ms var(--ease),
@@ -3047,17 +3037,17 @@ ol {
 
 .landing-bar__note {
   position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: 3.3rem;
-  overflow: hidden;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 3.1rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-transform: none;
   text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-wrap: balance;
+  white-space: normal;
   opacity: 0;
   transform: translateY(6px);
   transition:
@@ -3079,9 +3069,9 @@ ol {
   align-items: center;
   gap: 0.35rem;
   transform: translate(-50%, 6px);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
@@ -3509,17 +3499,16 @@ ol {
 }
 
 .artwork-card__mat {
-  padding: clamp(0.75rem, 1.4vw, 1.25rem);
-  background: var(--paper-3);
-  border: 1px solid var(--line);
+  padding: 0;
+  background: transparent;
+  border: 0;
   border-radius: 0;
   box-shadow: none;
-  transition: border-color 200ms var(--ease);
 }
 
 .artwork-card__trigger:hover .artwork-card__mat,
 .artwork-card__trigger:focus-visible .artwork-card__mat {
-  border-color: var(--ink);
+  border-color: transparent;
 }
 
 .artwork-card__img {
@@ -3655,9 +3644,9 @@ ol {
 }
 
 .artwork-modal__mat {
-  padding: clamp(0.75rem, 1.5vw, 1.25rem);
-  background: var(--paper-3);
-  border: 1px solid var(--line);
+  padding: 0;
+  background: transparent;
+  border: 0;
   border-radius: 0;
 }
 
@@ -3831,9 +3820,9 @@ ol {
 }
 
 .story-section__mat {
-  padding: clamp(0.75rem, 1.4vw, 1.15rem);
-  background: var(--paper-3);
-  border: 1px solid var(--line);
+  padding: 0;
+  background: transparent;
+  border: 0;
   border-radius: 0;
 }
 
@@ -4520,9 +4509,9 @@ ol {
 }
 
 .tray-item__thumb {
-  padding: 0.25rem;
-  background: var(--paper-3);
-  border: 1px solid var(--line);
+  padding: 0;
+  background: transparent;
+  border: 0;
   align-self: start;
 }
 
@@ -4745,9 +4734,9 @@ ol {
 }
 
 .founder-hero__mat {
-  padding: clamp(0.75rem, 1.4vw, 1.25rem);
-  background: var(--paper-3);
-  border: 1px solid var(--line);
+  padding: 0;
+  background: transparent;
+  border: 0;
   border-radius: 0;
 }
 
@@ -4939,16 +4928,15 @@ ol {
 }
 
 .space-card__mat {
-  padding: clamp(0.75rem, 1.4vw, 1.15rem);
-  background: var(--paper-3);
-  border: 1px solid var(--line);
+  padding: 0;
+  background: transparent;
+  border: 0;
   border-radius: 0;
-  transition: border-color 200ms var(--ease);
 }
 
 .space-card__trigger:hover .space-card__mat,
 .space-card__trigger:focus-visible .space-card__mat {
-  border-color: var(--ink);
+  border-color: transparent;
 }
 
 .space-card__img {
