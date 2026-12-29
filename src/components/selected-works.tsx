@@ -1,6 +1,8 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { ShoppingCart, SlidersHorizontal, X } from 'lucide-react'
 import {
   artworks as defaultArtworks,
   selectedCategoryOptions,
@@ -20,7 +22,53 @@ export function SelectedWorks({ items = defaultArtworks }: SelectedWorksProps) {
   const [activeCategory, setActiveCategory] =
     useState<SelectedCategoryFilter>('All')
   const [availableOnly, setAvailableOnly] = useState(false)
+  const [draftCategory, setDraftCategory] =
+    useState<SelectedCategoryFilter>('All')
+  const [draftAvailableOnly, setDraftAvailableOnly] = useState(false)
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const [selectedArtwork, setSelectedArtwork] = useState<Artwork | null>(null)
+  const closeFilterRef = useRef<HTMLButtonElement | null>(null)
+  const filterTitleId = useId()
+
+  const hasActiveFilters = activeCategory !== 'All' || availableOnly
+  const hasDraftFilters = draftCategory !== 'All' || draftAvailableOnly
+
+  const openFilters = () => {
+    setDraftCategory(activeCategory)
+    setDraftAvailableOnly(availableOnly)
+    setFiltersOpen(true)
+  }
+
+  const applyFilters = () => {
+    setActiveCategory(draftCategory)
+    setAvailableOnly(draftAvailableOnly)
+    setFiltersOpen(false)
+  }
+
+  useEffect(() => {
+    if (!filtersOpen) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const focusTimer = window.setTimeout(
+      () => closeFilterRef.current?.focus(),
+      20,
+    )
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setFiltersOpen(false)
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.clearTimeout(focusTimer)
+      document.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = previousOverflow
+    }
+  }, [filtersOpen])
 
   const filteredWorks = useMemo(() => {
     return items.filter((artwork) => {
@@ -32,56 +80,64 @@ export function SelectedWorks({ items = defaultArtworks }: SelectedWorksProps) {
     })
   }, [items, activeCategory, availableOnly])
 
+  const draftMatchCount = useMemo(() => {
+    return items.filter((artwork) => {
+      const matchesCategory =
+        draftCategory === 'All' || artwork.category === draftCategory
+      const matchesAvailability =
+        !draftAvailableOnly || artwork.availability === 'Available'
+      return matchesCategory && matchesAvailability
+    }).length
+  }, [items, draftCategory, draftAvailableOnly])
+
   return (
     <section
       className="selected-works"
       id="works"
-      aria-labelledby="selected-works-heading"
+      aria-label="Selected works"
     >
       <div className="selected-works__inner">
-        <header className="selected-works__head">
-          <h2 className="selected-works__eyebrow" id="selected-works-heading">
-            SELECTED WORKS — FAISALABAD
-          </h2>
-
-          <div className="selected-works__controls">
-            <div
-              className="selected-works__filters"
-              role="group"
-              aria-label="Filter works by category"
+        <header className="selected-works__head selected-works__head--icons">
+          <div className="selected-works__icon-group">
+            <button
+              type="button"
+              className="selected-works__icon-btn"
+              aria-expanded={filtersOpen}
+              aria-haspopup="dialog"
+              aria-label="Open filters"
+              onClick={openFilters}
             >
-              {selectedCategoryOptions.map((category) => (
-                <button
-                  key={category}
-                  type="button"
-                  className="selected-works__filter"
-                  aria-pressed={activeCategory === category}
-                  onClick={() => setActiveCategory(category)}
+              <SlidersHorizontal
+                size={20}
+                strokeWidth={1.65}
+                aria-hidden="true"
+              />
+              {hasActiveFilters && (
+                <span
+                  className="selected-works__filter-dot"
+                  aria-hidden="true"
+                />
+              )}
+            </button>
+
+            <button
+              type="button"
+              className="selected-works__icon-btn"
+              onClick={openTray}
+              aria-label={`Open cart, ${trayItems.length} ${
+                trayItems.length === 1 ? 'item' : 'items'
+              }`}
+            >
+              <ShoppingCart size={20} strokeWidth={1.65} aria-hidden="true" />
+              {trayItems.length > 0 && (
+                <span
+                  className="selected-works__tray-count"
+                  aria-hidden="true"
                 >
-                  {category}
-                </button>
-              ))}
-            </div>
-
-            <div className="selected-works__actions">
-              <button
-                type="button"
-                className="selected-works__toggle"
-                aria-pressed={availableOnly}
-                onClick={() => setAvailableOnly((prev) => !prev)}
-              >
-                <span className="selected-works__toggle-dot" aria-hidden="true" />
-                Available only
-              </button>
-
-              <button
-                type="button"
-                className="selected-works__tray-btn"
-                onClick={openTray}
-              >
-                Tray ({String(trayItems.length).padStart(2, '0')})
-              </button>
-            </div>
+                  {trayItems.length}
+                </span>
+              )}
+            </button>
           </div>
         </header>
 
@@ -95,6 +151,112 @@ export function SelectedWorks({ items = defaultArtworks }: SelectedWorksProps) {
           ))}
         </div>
       </div>
+
+      {filtersOpen &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className="filter-modal__backdrop"
+            role="presentation"
+            onClick={(event) => {
+              if (event.target === event.currentTarget) setFiltersOpen(false)
+            }}
+          >
+            <div
+              className="filter-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={filterTitleId}
+            >
+              <div className="filter-modal__bar">
+                <h2 className="filter-modal__title" id={filterTitleId}>
+                  Filters
+                </h2>
+                <button
+                  type="button"
+                  className="selected-works__icon-btn"
+                  aria-label="Close filters"
+                  onClick={() => setFiltersOpen(false)}
+                  ref={closeFilterRef}
+                >
+                  <X size={18} strokeWidth={1.75} aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="filter-modal__body">
+                <div className="filter-modal__group">
+                  <p className="filter-modal__label">Categories</p>
+                  <div
+                    className="filter-modal__options"
+                    role="group"
+                    aria-label="Categories"
+                  >
+                    {selectedCategoryOptions.map((category) => (
+                      <button
+                        key={category}
+                        type="button"
+                        className="filter-pill"
+                        aria-pressed={draftCategory === category}
+                        onClick={() => setDraftCategory(category)}
+                      >
+                        {category}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="filter-modal__group">
+                  <p className="filter-modal__label">Availability</p>
+                  <div
+                    className="filter-modal__options"
+                    role="group"
+                    aria-label="Availability"
+                  >
+                    <button
+                      type="button"
+                      className="filter-pill"
+                      aria-pressed={!draftAvailableOnly}
+                      onClick={() => setDraftAvailableOnly(false)}
+                    >
+                      All Works
+                    </button>
+                    <button
+                      type="button"
+                      className="filter-pill"
+                      aria-pressed={draftAvailableOnly}
+                      onClick={() => setDraftAvailableOnly(true)}
+                    >
+                      Available Only
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="filter-modal__foot">
+                <button
+                  type="button"
+                  className="filter-modal__reset"
+                  disabled={!hasDraftFilters}
+                  onClick={() => {
+                    setDraftCategory('All')
+                    setDraftAvailableOnly(false)
+                  }}
+                >
+                  Clear all
+                </button>
+
+                <button
+                  type="button"
+                  className="filter-modal__apply"
+                  onClick={applyFilters}
+                >
+                  Apply ({draftMatchCount})
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
 
       <ArtworkModal
         artwork={selectedArtwork}

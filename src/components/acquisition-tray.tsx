@@ -145,7 +145,7 @@ export function AcquisitionTray() {
       >
         <div className="tray-drawer__bar">
           <h2 className="tray-drawer__title" id={titleId}>
-            ACQUISITION TRAY ({String(items.length).padStart(2, '0')})
+            ACQUISITION TRAY
           </h2>
           <button
             type="button"
